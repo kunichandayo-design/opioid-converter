@@ -1,6 +1,245 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'">
-<meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>オピオイド換算表｜安全点検中</title><style>body{max-width:620px;padding:6vw 24px;margin:auto;font:16px/1.9 system-ui,sans-serif;color:#193f39;background:#faf9f5}h1{font-size:26px}p{background:white;padding:22px;border-top:4px solid #a84026;border-radius:6px}a{color:#065b55}</style></head>
-<body><main><b>医療ツール集　／　安全点検中</b><h1>オピオイド換算表</h1><p>計算結果に不一致があるため一時停止中です。旧版の値は処方や指示に用いず、転記済みの内容は医師・薬剤師でご確認ください。<br>以前から開いている画面は閉じ、最新版を再読み込みしてください。</p><a href="/">医療ツール集へ</a></main></body></html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; script-src 'sha256-RUvTwRO2vZ3rOmrDj09nm1erbD8fTO0poZy5bS1RqcA='; style-src 'unsafe-inline'">
+<title>オピオイド換算・持続皮下注の検算｜医療ツール集</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182f3e;background:#f5f6f6;line-height:1.75;font-family:-apple-system,"Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;font-size:15px}
+main,header div{width:min(820px,94%);margin:auto}header{background:#173d40;color:white;padding:18px 0 23px}header div{display:flex;flex-direction:column;gap:10px}
+header a{color:#e0ffed;text-decoration:none;align-self:flex-start;font-size:14px}
+h1,h2,p,dl{margin:0}h1{font-size:clamp(21px,4.6vw,29px);line-height:1.5}
+main{padding-bottom:40px}.alert{padding:13px 16px;border-left:4px solid #b5401a;background:#fff3eb;color:#762a14;border-radius:6px;margin:18px 0;font-size:14px}
+nav{background:#e2e9e7;border-radius:11px;display:flex;padding:5px;gap:4px}
+button,input,select{font:inherit;border-radius:7px;min-height:46px}
+button{border:1px solid transparent;font-weight:600;cursor:pointer;padding:9px 12px;color:#124e48;background:#fff;border-color:#b0c8c3}
+button:hover{filter:brightness(.95)}:focus-visible{outline:3px solid #df871f;outline-offset:3px}
+nav button{flex:1;background:transparent;border:none;font-size:15px}
+nav [aria-pressed=true],button.run{background:#04695e;color:white;border-color:#04695e}
+section{background:white;border:1px solid #d7e1de;border-radius:13px;padding:clamp(15px,3vw,24px);margin:14px auto}
+h2{font-size:19px;color:#143733}section>p,details,footer{font-size:14px;color:#455e67}section>p{margin:5px 0 18px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;align-items:end}
+label{display:block;min-width:0;font-size:14px;font-weight:600}input:not([type=checkbox]),select{display:block;width:100%;padding:9px;border:1px solid #8ca5ac;color:#112f36;background:#fcfdfd;font-size:16px;letter-spacing:0;margin-top:5px;min-width:0}
+input{font-variant-numeric:tabular-nums}input[type=checkbox]{min-height:0;width:20px;height:20px;accent-color:#075f58;flex:none}
+.confirm{display:flex;align-items:center;gap:9px;padding:11px;background:#f3f6f5;border-radius:6px;margin:14px 0;cursor:pointer}
+.actions{display:flex;gap:8px;margin-top:16px}.run{flex:1}.wide{grid-column:1/-1}
+.result:not(:empty){background:#f1f8f6;padding:16px;border-radius:10px;margin-top:18px;overflow-wrap:anywhere;border:1px solid #c5dfd7}
+.result.bad:not(:empty){background:#fff4ed;color:#892f11;border-color:#eed0bc}
+.result p{font-size:14px}.result h3{margin:0 0 5px;font-size:16px;color:#15443d}
+.result dl{margin:12px 0}.result dl>div{display:flex;gap:5px;flex-wrap:wrap;justify-content:space-between;padding:9px 0;border-bottom:1px solid #c8dad5;align-items:baseline}
+dd{margin:0;font-size:17px;font-weight:650;font-variant-numeric:tabular-nums;color:#07554c}
+details{margin:16px 0}summary{cursor:pointer;font-weight:600;color:#075f58}
+footer{padding:0 5px}a{color:#065e58;text-underline-offset:3px}
+footer p+p{margin-top:6px}small{display:block;margin:10px 0;color:#48636b;font-size:13px}
+@media(max-width:620px){.fields{grid-template-columns:1fr;gap:11px}nav button{font-size:14px;padding:8px 3px}.result:not(:empty){padding:12px}.result dl>div{display:block}header div{gap:7px}}
+@media print{header,main{display:none}body:before{content:"照合用の概算です。印刷用指示書の出力には対応していません。"}}
+</style>
+</head>
+<body>
+<header><div><a href="../">← 医療ツール集</a><h1>オピオイド換算・持続皮下注の検算</h1></div></header>
+<main>
+<div class="alert"><b>旧版から転記した方へ</b><br>旧版の持続皮下注では、レスキュー量の表示と指示文が一致していませんでした。転記済みの処方・指示や機器設定は、速やかに医師・薬剤師と再確認してください。<br><b>医療者用・照合専用</b><br>換算値を開始量や投与指示に使用しないでください。不完全交差耐性や個人差があります。投与の可否と設定は最新の電子添文、院内手順、患者の状態に照らして医師・薬剤師が確認してください。</div>
+<nav aria-label="計算の種類">
+<button type="button" aria-pressed="true" aria-controls="equiv" id="to-equiv">がん疼痛の換算</button>
+<button type="button" aria-pressed="false" aria-controls="pump" id="to-pump">持続皮下注の検算</button>
+</nav>
+<section id="equiv" aria-labelledby="eq-title">
+<h2 id="eq-title">経口モルヒネを基準にした理論換算</h2>
+<p>成人のがん疼痛を対象に、1剤の定時投与量を比較します。頓用分や複数の薬を合算せず、1日分の有効成分量を入力してください。</p>
+<div class="fields">
+<label>換算元の薬剤と経路<select id="drug-select" autocomplete="off"></select></label>
+<label>換算元の1日量（mg/日）<input id="dose-input" inputmode="decimal" autocomplete="off" spellcheck="false"></label>
+<label class="wide">比較する薬剤と経路<select id="target" autocomplete="off"></select></label>
+</div>
+<small>換算元か比較先を経口モルヒネに限定しています。コデイン・トラマドール・タペンタドールは換算元に限ります。フェンタニル貼付剤、メサドン、配合剤等は対象外です。</small>
+<p id="limits" aria-live="polite" hidden></p>
+<div class="actions"><button class="run" id="eq-calc" type="button">理論値を確認</button><button type="button" class="clear">クリア</button></div>
+<div class="result" id="eq-result" role="status" aria-live="polite" aria-atomic="true"></div>
+<details><summary>換算の根拠と制限</summary><p>日本緩和医療学会のがん疼痛ガイドライン2020年版・Ⅱ章4 表2の比を使用します。換算比に幅がある場合は両端を表示します。薬剤間で比を重ねず、治療量やレスキュー量の提案は行いません。算出値が承認用量を超える場合があります。</p><p>換算元の入力制限には、以下のPMDA資料の成人通常量を参照しました。入力できる範囲と個々の患者の許容量は異なります。</p>
+<p><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/480199_2242001B2327_2_01#page=1" target="_blank" rel="noopener noreferrer">コデインリン酸塩</a>　<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/530263_1149038F1024_1_12#page=1" target="_blank" rel="noopener noreferrer">トラマールOD</a>　<a href="https://www.pmda.go.jp/drugs_reexam/2023/P20230322001/800155000_22600AMX00537000_A100_1.pdf#page=1" target="_blank" rel="noopener noreferrer">タペンタ錠</a></p></details>
+</section>
+<section id="pump" hidden aria-labelledby="pump-title">
+<h2 id="pump-title">持続皮下注の設定を検算</h2>
+<p>処方と機器設定が確定した単剤用です。調製後の薬液全体に含まれる成分量と全量を入力します。基礎注入に同じ薬液の追加注入が加わる場合を想定します。</p>
+<div class="fields">
+<label class="wide">持続皮下注の薬剤<select id="pump-drug" autocomplete="off"><option value="">選択してください</option><option value="m-sc">モルヒネ</option><option value="o-sc">オキシコドン</option><option value="h-sc">ヒドロモルフォン</option></select></label>
+<label>調製後の総成分量（mg）<input id="mass" inputmode="decimal" autocomplete="off" spellcheck="false"></label>
+<label>希釈後の薬液全量（mL）<input id="vol" inputmode="decimal" autocomplete="off" spellcheck="false"></label>
+<label>実際に使える残量（mL）<input id="remaining" inputmode="decimal" autocomplete="off" spellcheck="false"></label>
+<label>設定済みの持続速度（mL/h）<input id="rate" inputmode="decimal" autocomplete="off" spellcheck="false"></label>
+<label>設定済みのレスキュー量（mL/回）<input id="bolus" inputmode="decimal" autocomplete="off" spellcheck="false"></label>
+<label>想定する追加注入回数（回/日）<input id="freq" inputmode="numeric" autocomplete="off" spellcheck="false"></label>
+</div>
+<small>残量はプライミング分や使用できない液量を除きます。レスキュー設定なしの場合は量・回数ともに0を入力。回数は実際に注入される回数です。</small>
+<label class="confirm"><input id="checked" type="checkbox" autocomplete="off">処方と機器の設定値を照合し、mgとmLの区別を確認しました</label>
+<div class="actions"><button class="run" id="pump-calc" type="button">設定値を検算</button><button type="button" class="clear">クリア</button></div>
+<div class="result" id="pump-result" role="status" aria-live="polite" aria-atomic="true"></div>
+<details><summary>計算方法と適用外</summary><p>濃度は総成分量÷薬液全量。1日消費量は持続速度×24＋追加注入量×回数。想定日数は使用可能な残量÷1日消費量です。丸め前の値で計算し、表示のみ小数第6位までとします。</p><p>追加注入のタイミングや中断、機器の誤差は考慮できません。使用可能期間、配合変化、投与間隔、ロックアウト設定は評価しません。交換時刻や投与指示には使用しないでください。</p></details>
+</section>
+<footer>
+<p>入力は半角数字で整数部4桁、小数部3桁まで。回数は整数のみ。入力欄の桁数は臨床上の許容範囲を示しません。患者情報は入力しないでください。</p>
+<p>計算はブラウザ内で行い、入力内容の保存・送信は行いません。計算の切り替えで入力を消去します。自動指示書の出力を停止しています。</p>
+<p>参考　<a href="https://www.jspm.ne.jp/files/guideline/pain_2020/02_04.pdf#page=7" target="_blank" rel="noopener noreferrer">日本緩和医療学会 2020年版 Ⅱ章4 表2</a>　<a href="https://www.pmda.go.jp/PmdaSearch/iyakuSearch/" target="_blank" rel="noopener noreferrer">PMDA 医療用医薬品検索</a></p>
+</footer>
+<noscript>計算にはJavaScriptが必要です。</noscript>
+</main>
+<script>
+'use strict';
+// Equianalgesic reference weights in mg relative to oral morphine 30 mg.
+// Each pair stores both ends of the reference, not a chosen dose.
+const drugs = new Map([
+  ['m-po', ['モルヒネ・経口',30,30]],
+  ['m-pr', ['モルヒネ・直腸',20,20]],
+  ['m-sc', ['モルヒネ・静注／皮下注',10,15]],
+  ['o-po', ['オキシコドン・経口',20,20]],
+  ['o-sc', ['オキシコドン・静注／皮下注',15,15]],
+  ['h-po', ['ヒドロモルフォン・経口',6,6]],
+  ['h-sc', ['ヒドロモルフォン・静注／皮下注',1,2]],
+  ['codeine', ['コデイン・経口',200,200]],
+  ['tramadol', ['トラマドール・経口',150,150]],
+  ['tapentadol', ['タペンタドール・経口',100,100]]
+]);
+// Input support limits based on usual scheduled doses, not authorization maxima.
+const sourceOnly=new Map([
+  ['codeine',[60,'コデインリン酸塩水和物']],
+  ['tramadol',[300,'トラマドール塩酸塩']],
+  ['tapentadol',[400,'タペンタドール']]
+]);
+const scale=1000n;
+function readAmount(raw,name,allowZero=false){
+  if(typeof raw!=='string'|| !/^(?:0|[1-9][0-9]{0,3})(?:\.[0-9]{1,3})?$/.test(raw))
+    throw Error(name+'を半角数字で入力してください。整数部4桁、小数部3桁までです。');
+  const [i, f='']=raw.split('.');
+  const n=BigInt(i)*scale+BigInt(f.padEnd(3,'0'));
+  if(n===0n && !allowZero) throw Error(name+'は0より大きい値を入力してください。');
+  return n;
+}
+// Exact integer ratios through all operations. Display rounding is never reused.
+function show(n,d=1n){
+  if(n<0n || d<=0n) throw Error('計算できません。入力値を確認してください。');
+  const k=1000000n;
+  if(n>0n && n*k<d) throw Error('計算結果が表示精度を下回ります。別の手段で確認してください。');
+  const rounded=(2n*n*k+d)/(2n*d);
+  const frac=String(rounded%k).padStart(6,'0').replace(/0+$/,'');
+  return ((n*k)%d===0n?'':'約')+String(rounded/k)+(frac?'.'+frac:'');
+}
+function range(lo,hi){return lo===hi?lo:lo+'～'+hi}
+function equiv(from,to,raw){
+  if(!drugs.has(from)||!drugs.has(to)||from===to||(from!=='m-po'&&to!=='m-po'))
+    throw Error('換算元と比較先を選択してください。一方は経口モルヒネです。');
+  if(sourceOnly.has(to))throw Error('この薬剤は換算元としてのみ使用できます。');
+  const amount=readAmount(raw,'1日量');
+  const limited=sourceOnly.get(from);
+  if(limited&&amount>BigInt(limited[0])*scale)
+    throw Error('この画面の入力範囲を超えています。薬剤と単位を確認し、電子添文を参照してください。');
+  const [src,a,b]=drugs.get(from), [dest,c,d]=drugs.get(to);
+  const lo=show(amount*BigInt(c),scale*BigInt(b));
+  const hi=show(amount*BigInt(d),scale*BigInt(a));
+  return {src,dest,input:show(amount,scale),ratio:range(a,b)+' 対 '+range(c,d),value:range(lo,hi)};
+}
+function calculatePump(key,fields,checked){
+  if(!['m-sc','o-sc','h-sc'].includes(key)) throw Error('持続皮下注の薬剤を選択してください。');
+  const mass=readAmount(fields.mass,'総成分量');
+  const vol=readAmount(fields.vol,'薬液全量');
+  const remaining=readAmount(fields.remaining,'使える残量');
+  const rate=readAmount(fields.rate,'持続速度');
+  const bolus=readAmount(fields.bolus,'レスキュー量',true);
+  if(typeof fields.freq!=='string'||!/^(0|[1-9][0-9]{0,3})$/.test(fields.freq))throw Error('想定回数は0以上の整数で入力してください。');
+  const count=BigInt(fields.freq);
+  if(remaining>vol)throw Error('使える残量が薬液全量を超えています。');
+  if(bolus>remaining)throw Error('レスキュー1回量が使える残量を超えています。');
+  if(bolus===0n&&count>0n)throw Error('レスキューの設定量が0で、想定回数が1回以上です。');
+  if(checked!==true)throw Error('処方と機器設定を照合し、確認欄にチェックしてください。');
+  const base=rate*24n, extra=bolus*count, daily=base+extra;
+  const mg=v=>show(mass*v,vol*scale);
+  return {
+    drug:drugs.get(key)[0].split('・')[0],concentration:show(mass,vol),rate:show(rate,scale),
+    base:mg(base),bolus:show(bolus,scale),perBolus:mg(bolus),hoursPerBolus:show(bolus,rate),
+    count:String(count),consumption:show(daily,scale),total:mg(daily),
+    days:show(remaining,daily),hours:show(remaining*24n,daily),short:remaining<daily
+  };
+}
+// DOM
+const $=id=>document.getElementById(id);
+const from=$('drug-select'), to=$('target'), eqResult=$('eq-result'), pumpResult=$('pump-result');
+function options(select,allowed){
+  select.replaceChildren(new Option('選択してください',''));
+  for(const [key,[label]] of drugs) if(allowed(key))select.add(new Option(label,key));
+}
+function updateTargets(){
+  options(to,k=>from.value==='m-po'?k!=='m-po'&&!sourceOnly.has(k):k==='m-po');
+  const limited=sourceOnly.get(from.value);
+  $('limits').hidden=!limited;
+  $('limits').textContent=limited?'この画面では'+limited[1]+'として'+limited[0]+' mg/日までの定時投与量だけを入力できます。製剤全体の質量と混同しないでください。患者別の上限は判定できません。':'';
+  to.disabled=!from.value;
+  if(from.value && from.value!=='m-po')to.value='m-po';
+}
+function clearOutputs(){
+  for(const element of [eqResult,pumpResult]){element.replaceChildren();element.classList.remove('bad')}
+}
+function reset(){
+  document.querySelectorAll('input').forEach(e=>{if(e.type==='checkbox')e.checked=false;else e.value=''});
+  from.value='';$('pump-drug').value='';updateTargets();clearOutputs();
+}
+function switchPanel(eq){
+  reset();$('equiv').hidden=!eq;$('pump').hidden=eq;
+  $('to-equiv').setAttribute('aria-pressed',String(eq));$('to-pump').setAttribute('aria-pressed',String(!eq));
+}
+function display(root,title,rows,note){
+  const h=document.createElement('h3');h.textContent=title;
+  const list=document.createElement('dl');
+  for(const [label,value] of rows){
+    const line=document.createElement('div'),term=document.createElement('dt'),data=document.createElement('dd');
+    term.textContent=label;data.textContent=value;line.append(term,data);list.append(line);
+  }
+  const warning=document.createElement('p');warning.textContent=note;
+  root.replaceChildren(h,list,warning);
+}
+function report(root,fn){
+  clearOutputs();
+  try{fn()}catch(err){root.classList.add('bad');root.textContent=err.message}
+}
+options(from,()=>true);reset();
+$('to-equiv').addEventListener('click',()=>{if($('equiv').hidden)switchPanel(true)});
+$('to-pump').addEventListener('click',()=>{if($('pump').hidden)switchPanel(false)});
+document.querySelectorAll('button.clear').forEach(b=>b.addEventListener('click',reset));
+for(const field of document.querySelectorAll('input,select')){
+  for(const event of ['input','change'])field.addEventListener(event,()=>{
+    clearOutputs();if(field!==$('checked'))$('checked').checked=false;
+  });
+}
+from.addEventListener('change',()=>{$('dose-input').value='';updateTargets()});
+$('pump-drug').addEventListener('change',()=>{
+  document.querySelectorAll('#pump input').forEach(e=>{if(e.type==='checkbox')e.checked=false;else e.value=''});
+});
+$('eq-calc').addEventListener('click',()=>report(eqResult,()=>{
+  const r=equiv(from.value,to.value,$('dose-input').value);
+  display(eqResult,'理論上の等力価の目安',[
+    [r.src+'（入力）',r.input+' mg/日'],
+    ['基準量の比（元 → 比較先）',r.ratio],
+    [r.dest+'（概算）',r.value+' mg/日']
+  ],'承認用量や患者別の適否は判定できません。処方・投与指示への転記は避けてください。');
+}));
+$('pump-calc').addEventListener('click',()=>report(pumpResult,()=>{
+  const fields=Object.fromEntries(['mass','vol','remaining','rate','bolus','freq'].map(id=>[id,$(id).value]));
+  const r=calculatePump($('pump-drug').value,fields,$('checked').checked);
+  display(pumpResult,r.drug+'・持続皮下注の検算',[
+    ['薬液濃度',r.concentration+' mg/mL'],
+    ['持続速度（設定）',r.rate+' mL/h'],
+    ['持続分のみ',r.base+' mg/日'],
+    ['レスキュー1回（設定）',r.bolus+' mL/回'],
+    ['レスキュー1回の成分量',r.perBolus+' mg/回'],
+    ['1回量を持続速度で換算',r.hoursPerBolus+' 時間分'],
+    ['想定する追加注入',r.count+' 回/日'],
+    ['追加分を含む消費量',r.consumption+' mL/日'],
+    ['追加分を含む成分量',r.total+' mg/日'],
+    ['残量からの推定持続時間',r.hours+' 時間（'+r.days+' 日）']
+  ],(r.short?'想定する1日消費量が残量を超えています。':'')+'時間分の表示は量の比較です。投与間隔は示しません。持続時間は一日平均で見積もった概算です。交換時刻や投与指示には使えません。');
+}));
+window.addEventListener('pageshow',reset);
+window.addEventListener('pagehide',reset);
+</script>
+</body>
+</html>
